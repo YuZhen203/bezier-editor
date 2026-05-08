@@ -1,167 +1,167 @@
-# Bézier Curve Editor
+# Bézier 曲线编辑器
 
 > 计算几何课程大作业 —— 交互式 Bézier 曲线编辑器
 
-A browser-based interactive Bézier curve editor supporting arbitrary-degree curves with de Casteljau visualization, degree elevation/reduction, curve splitting, curvature comb, and full zoom/pan controls.
+一个基于浏览器的交互式 Bézier 曲线编辑器，支持任意阶曲线、de Casteljau 递推可视化、升阶/降阶、曲线分割、曲率梳以及完整的缩放/平移控制。
 
 ---
 
-## Features
+## 功能
 
-### Core Bézier Operations
+### Bézier 核心操作
 
-| Feature | Description |
-|---------|-------------|
-| **Arbitrary-degree Bézier** | Support from linear to high-degree curves |
-| **Control point editing** | Click to add, drag to move, double-click or right-click to delete |
-| **Degree elevation** | Increase degree by 1 while preserving curve shape exactly |
-| **Degree reduction** | Decrease degree by 1 with blended forward/backward approximation |
-| **Curve splitting** | Split curve at arbitrary parameter _t_ via de Casteljau |
-| **de Casteljau visualization** | Interactive slider showing the recursive interpolation process |
-| **Curvature comb** | Visualize curvature magnitude along the curve |
+| 功能 | 说明 |
+|------|------|
+| **任意阶 Bézier** | 支持从线性到高阶的 Bézier 曲线 |
+| **控制点编辑** | 点击添加、拖拽移动、双击或右键删除 |
+| **升阶** | 阶数 +1，曲线形状保持不变 |
+| **降阶** | 阶数 -1，使用正向/反向混合递推进行近似 |
+| **曲线分割** | 通过 de Casteljau 算法在任意参数 _t_ 处分割曲线 |
+| **de Casteljau 可视化** | 滑块展示递推插值过程，显示中间控制点层 |
+| **曲率梳** | 沿曲线可视化曲率大小 |
 
-### View Controls
+### 视图控制
 
-| Feature | Operation |
-|---------|-----------|
-| **Zoom** | Scroll wheel (centered on cursor), 0.05× ~ 50× |
-| **Pan** | Middle mouse drag or Ctrl + left-click drag |
-| **Fit view** | Toolbar button or press `F` |
-| **Grid** | Adaptive grid spacing based on zoom level |
+| 功能 | 操作 |
+|------|------|
+| **缩放** | 滚轮（以鼠标位置为中心），0.05× ~ 50× |
+| **平移** | 中键拖拽 或 Ctrl + 左键拖拽 |
+| **适应窗口** | 工具栏按钮或按 `F` 键 |
+| **网格** | 根据缩放级别自适应网格间距 |
 
-### Data
+### 数据
 
-| Feature | Description |
-|---------|-------------|
-| **Export** | Download control points as JSON |
-| **Import** | Upload JSON to restore a saved curve |
-| **World coordinates** | Origin at canvas center, Y-axis up (math convention) |
-
----
-
-## Usage
-
-Open `bezier-editor.html` in any modern browser. No build step, no dependencies.
-
-### Mouse
-
-| Action | Result |
-|--------|--------|
-| Click empty space | Add control point (in _Add_ mode) |
-| Drag control point | Move point, curve updates in real-time |
-| Double-click control point | Delete point |
-| Right-click control point | Context menu (delete / split here) |
-| Shift + click | Multi-select control points |
-| Scroll wheel | Zoom in/out |
-| Middle drag / Ctrl + drag | Pan |
-
-### Keyboard
-
-| Key | Action |
-|-----|--------|
-| `Delete` / `Backspace` | Delete selected points |
-| `Escape` | Deselect all, switch to Add mode |
-| `F` | Fit curve to window |
-
-### Toolbar
-
-| Button | Function |
-|--------|----------|
-| **添加 / 选择** | Toggle between add-point and select-only modes |
-| **升阶** | Increase degree by 1 |
-| **降阶** | Decrease degree by 1 |
-| **分割** | Split curve at specified _t_ |
-| **de Casteljau** | Toggle recursive interpolation overlay |
-| **曲率梳** | Toggle curvature visualization |
-| **阴影** | Toggle curve glow effect |
-| **适应窗口** | Reset zoom/pan to fit view |
-| **重置** | Restore default cubic Bézier |
-| **导出 / 导入** | Save/load JSON |
+| 功能 | 说明 |
+|------|------|
+| **导出** | 将控制点下载为 JSON 文件 |
+| **导入** | 上传 JSON 文件恢复曲线 |
+| **世界坐标** | 原点在画布中心，Y 轴朝上（数学坐标系） |
 
 ---
 
-## Mathematical Background
+## 使用方法
 
-### Bézier Curves
+用任意现代浏览器打开 `bezier-editor.html` 即可运行。无需构建步骤，零依赖。
 
-A Bézier curve of degree _n_ is defined by _n_ + 1 control points **P**₀, **P**₁, ..., **P**ₙ:
+### 鼠标操作
+
+| 操作 | 效果 |
+|------|------|
+| 点击画布空白处 | 添加控制点（需处于「添加」模式） |
+| 拖拽控制点 | 移动控制点，曲线实时更新 |
+| 双击控制点 | 删除控制点 |
+| 右键控制点 | 弹出菜单（删除 / 在此处分割） |
+| Shift + 点击 | 多选控制点 |
+| 滚轮 | 缩放 |
+| 中键拖拽 / Ctrl + 拖拽 | 平移 |
+
+### 键盘快捷键
+
+| 按键 | 功能 |
+|------|------|
+| `Delete` / `Backspace` | 删除选中的控制点 |
+| `Escape` | 取消选中，切换为添加模式 |
+| `F` | 曲线适应窗口 |
+
+### 工具栏
+
+| 按钮 | 功能 |
+|------|------|
+| **添加 / 选择** | 切换添加点和仅选择模式 |
+| **升阶** | 阶数 +1 |
+| **降阶** | 阶数 -1 |
+| **分割** | 在指定参数 _t_ 处分割曲线 |
+| **de Casteljau** | 显示/隐藏递推插值可视化 |
+| **曲率梳** | 显示/隐藏曲率可视化 |
+| **阴影** | 显示/隐藏曲线发光效果 |
+| **适应窗口** | 重置缩放和平移 |
+| **重置** | 恢复默认三次 Bézier 曲线 |
+| **导出 / 导入** | 保存/加载 JSON |
+
+---
+
+## 数学背景
+
+### Bézier 曲线
+
+_n_ 阶 Bézier 曲线由 _n_ + 1 个控制点 **P**₀, **P**₁, ..., **P**ₙ 定义：
 
 <p align="center">
   <b>C</b>(<i>t</i>) = Σ<sub><i>i</i>=0</sub><sup><i>n</i></sup> <i>B</i><sub><i>i</i>,<i>n</i></sub>(<i>t</i>) · <b>P</b><sub><i>i</i></sub>, &emsp; <i>t</i> ∈ [0, 1]
 </p>
 
-where _B_<sub>_i_,_n_</sub>(_t_) are the **Bernstein polynomials**:
+其中 _B_<sub>_i_,_n_</sub>(_t_) 为 **Bernstein 多项式**：
 
 <p align="center">
   <i>B</i><sub><i>i</i>,<i>n</i></sub>(<i>t</i>) = C(<i>n</i>, <i>i</i>) · <i>t<sup>i</sup></i> · (1 − <i>t</i>)<sup><i>n</i>−<i>i</i></sup>
 </p>
 
-### de Casteljau Algorithm
+### de Casteljau 算法
 
-The de Casteljau algorithm evaluates a Bézier curve through repeated linear interpolation:
+de Casteljau 算法通过反复线性插值计算 Bézier 曲线上某一点：
 
-1. Start with the original control points as layer 0
-2. For each subsequent layer: interpolate between adjacent points at parameter _t_
-3. The single point in the final layer is **C**(_t_)
+1. 以原始控制点作为第 0 层
+2. 每一层：在相邻点之间按参数 _t_ 做线性插值
+3. 最后一层的唯一点即为 **C**(_t_)
 
 ```
-Layer 0:  P₀ ──── P₁ ──── P₂ ──── P₃
+第 0 层:   P₀ ──── P₁ ──── P₂ ──── P₃
               ╲       ╲       ╲
-Layer 1:       Q₀ ──── Q₁ ──── Q₂
+第 1 层:        Q₀ ──── Q₁ ──── Q₂
                   ╲       ╲
-Layer 2:           R₀ ──── R₁
+第 2 层:            R₀ ──── R₁
                       ╲
-Layer 3:               C(t)
+第 3 层:                C(t)
 ```
 
-This algorithm also naturally yields the two sub-curves when splitting at _t_ (left: first points of each layer; right: last points reversed).
+该算法同时能自然地得出在 _t_ 处分段的两条子曲线（左段：每层首点；右段：每层末点取逆序）。
 
-### Degree Elevation
+### 升阶
 
-Given degree-_n_ control points **P**₀, ..., **P**ₙ, the degree-(_n_+1) control points **Q**₀, ..., **Q**<sub>_n_+1</sub> that produce the **identical** curve are:
+给定 _n_ 阶控制点 **P**₀, ..., **P**ₙ，产生**完全相同**曲线的 _n_+1 阶控制点 **Q**₀, ..., **Q**<sub>_n_+1</sub> 为：
 
 <p align="center">
   <b>Q</b>₀ = <b>P</b>₀, &emsp; <b>Q</b><sub><i>n</i>+1</sub> = <b>P</b><sub><i>n</i></sub>, &emsp; <b>Q</b><sub><i>i</i></sub> = (<i>i</i>/(<i>n</i>+1))·<b>P</b><sub><i>i</i>−1</sub> + (1 − <i>i</i>/(<i>n</i>+1))·<b>P</b><sub><i>i</i></sub>
 </p>
 
-### Degree Reduction
+### 降阶
 
-Reducing from degree _n_ to _n_−1 is an approximation problem. This editor uses a **blended forward/backward** approach:
+从 _n_ 阶降至 _n_−1 阶是一个近似问题。本编辑器采用**正向/反向混合递推**方法：
 
-1. **Forward pass**: <b>F</b><sub><i>i</i></sub> = (_n_·<b>P</b><sub><i>i</i></sub> − <i>i</i>·<b>F</b><sub><i>i</i>−1</sub>) / (_n_ − <i>i</i>)
-2. **Backward pass**: <b>B</b><sub><i>i</i></sub> = (_n_·<b>P</b><sub><i>i</i></sub> − (_n_−<i>i</i>)·<b>B</b><sub><i>i</i>+1</sub>) / <i>i</i>
-3. **Blend**: <b>Q</b><sub><i>i</i></sub> = α·<b>F</b><sub><i>i</i></sub> + (1−α)·<b>B</b><sub><i>i</i>+1</sub>, where α transitions from 1 to 0
+1. **正向递推**：<b>F</b><sub><i>i</i></sub> = (_n_·<b>P</b><sub><i>i</i></sub> − <i>i</i>·<b>F</b><sub><i>i</i>−1</sub>) / (_n_ − <i>i</i>)
+2. **反向递推**：<b>B</b><sub><i>i</i></sub> = (_n_·<b>P</b><sub><i>i</i></sub> − (_n_−<i>i</i>)·<b>B</b><sub><i>i</i>+1</sub>) / <i>i</i>
+3. **加权平均**：<b>Q</b><sub><i>i</i></sub> = α·<b>F</b><sub><i>i</i></sub> + (1−α)·<b>B</b><sub><i>i</i>+1</sub>，其中 α 从 1 平滑过渡到 0
 
-This minimizes the error accumulation inherent in single-direction reduction.
+该方法有效抑制了单向递推的误差累积。
 
-### Curvature
+### 曲率
 
 <p align="center">
   κ(<i>t</i>) = |<b>C</b>′(<i>t</i>) × <b>C</b>″(<i>t</i>)| / |<b>C</b>′(<i>t</i>)|³
 </p>
 
-The curvature comb visualizes κ(_t_) as lines perpendicular to the curve, scaled so the maximum curvature on the curve produces a comb of approximately 8% of the viewport height.
+曲率梳将 κ(_t_) 可视化为垂直于曲线的线段，最大曲率对应的梳长约等于视口高度的 8%。
 
 ---
 
-## Technical Stack
+## 技术栈
 
-- **Single-file HTML** — zero dependencies, no build step
-- **Canvas 2D API** — all rendering via native browser API
-- **Pure JavaScript** — Bézier math implemented from scratch (no libraries)
+- **单文件 HTML** — 零依赖，无需构建
+- **Canvas 2D API** — 全部渲染通过浏览器原生 API
+- **纯 JavaScript** — Bézier 数学从头实现，无第三方库
 
 ---
 
-## Project Structure
+## 项目结构
 
 ```
 bezier-editor/
-├── bezier-editor.html   # Complete application (HTML + CSS + JS)
-└── README.md            # This file
+├── bezier-editor.html   # 完整应用（HTML + CSS + JS）
+└── README.md            # 本文件
 ```
 
 ---
 
-## License
+## 许可
 
-This project is created for the Computational Geometry course assignment.
+本项目为计算几何课程作业。
